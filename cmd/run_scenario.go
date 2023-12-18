@@ -2,11 +2,11 @@ package main
 
 import (
 	"github.com/spf13/cobra"
-	"github.com/temporalio/omes/cmd/scenariorunner"
+	"github.com/temporalio/omes/cmd/cmdoptions"
 )
 
 func runScenarioCmd() *cobra.Command {
-	var r scenariorunner.ScenarioRunner
+	var r cmdoptions.ScenarioRunner
 	cmd := &cobra.Command{
 		Use:   "run-scenario",
 		Short: "Run scenario",

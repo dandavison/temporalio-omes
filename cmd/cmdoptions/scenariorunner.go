@@ -1,4 +1,4 @@
-package scenariorunner
+package cmdoptions
 
 import (
 	"context"
@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"github.com/spf13/pflag"
-	"github.com/temporalio/omes/cmd/cmdoptions"
 	"github.com/temporalio/omes/loadgen"
 	"go.temporal.io/sdk/client"
 	"go.uber.org/zap"
@@ -24,9 +23,9 @@ type ScenarioRunner struct {
 	MaxConcurrent   int
 	ScenarioOptions []string
 	ConnectTimeout  time.Duration
-	ClientOptions   cmdoptions.ClientOptions
-	MetricsOptions  cmdoptions.MetricsOptions
-	LoggingOptions  cmdoptions.LoggingOptions
+	ClientOptions   ClientOptions
+	MetricsOptions  MetricsOptions
+	LoggingOptions  LoggingOptions
 }
 
 func (r *ScenarioRunner) AddCLIFlags(fs *pflag.FlagSet) {
