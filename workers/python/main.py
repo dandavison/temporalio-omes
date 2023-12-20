@@ -5,12 +5,11 @@ import os
 import sys
 import threading
 from typing import List
-from urllib.parse import urlparse
 from wsgiref.simple_server import make_server
 
 from prometheus_client import make_wsgi_app
 from pythonjsonlogger import jsonlogger
-from temporalio.client import Client, TLSConfig
+from temporalio.client import Client
 from temporalio.runtime import (
     LoggingConfig,
     PrometheusConfig,
@@ -18,6 +17,7 @@ from temporalio.runtime import (
     TelemetryConfig,
     TelemetryFilter,
 )
+from temporalio.service import TLSConfig
 from temporalio.worker import Worker
 
 from activities import delay_activity, noop_activity
@@ -128,19 +128,24 @@ async def run():
     # Configure metrics
     prometheus = None
     if args.prom_listen_address:
-        prom_addr = urlparse(args.prom_listen_address)
+        try:
+            prom_host, prom_port = args.prom_listen_address.split(":")
+            prom_port = int(prom_port)
+        except ValueError:
+            raise ValueError(
+                f"Expected --prom-listen-address to be host:port. Received {args.prom_listen_address}."
+            )
         metrics_app = make_wsgi_app()
-        handle_path = args.prom_handler_path
 
         def prom_app(environ, start_fn):
-            if environ["PATH_INFO"] == handle_path:
+            if environ["PATH_INFO"] == args.prom_handler_path:
                 return metrics_app(environ, start_fn)
 
-        httpd = make_server(prom_addr.hostname, prom_addr.port, prom_app)
+        httpd = make_server(prom_host, prom_port, prom_app)
         t = threading.Thread(target=httpd.serve_forever)
         t.daemon = True
         t.start()
-        prometheus = PrometheusConfig(bind_address=parser.prom_listen_address)
+        prometheus = PrometheusConfig(bind_address=args.prom_listen_address)
 
     new_runtime = Runtime(
         telemetry=TelemetryConfig(
