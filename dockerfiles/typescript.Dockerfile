@@ -1,5 +1,5 @@
 # Build in a full featured container
-FROM node:20-bullseye as build
+FROM node:20-bullseye AS build
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update \

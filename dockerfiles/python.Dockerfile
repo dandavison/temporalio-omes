@@ -1,5 +1,5 @@
 # Build in a full featured container
-FROM python:3.11-bullseye as build
+FROM python:3.11-bullseye AS build
 
 # Install protobuf compiler
 RUN apt-get update \
