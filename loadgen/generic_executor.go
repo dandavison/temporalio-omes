@@ -90,6 +90,9 @@ func (g *genericRun) Run(ctx context.Context) error {
 		defer cancel()
 	}
 
+	// ctx will time out at Timeout
+	// durationCtx will timeout at min(Timeout, Duration) -- which presumably == Duration
+
 	startTime := time.Now()
 	var runErr error
 	doneCh := make(chan error)
@@ -111,7 +114,7 @@ func (g *genericRun) Run(ctx context.Context) error {
 		g.logger.Debugf("Will start iterations for %v", g.config.Duration)
 	}
 
-	// Run all until we've gotten an error or reached iteration limit or timeout
+	// Run all until we've gotten an error or reached iteration or duration limit
 	for i := 0; runErr == nil && durationCtx.Err() == nil &&
 		(g.config.Iterations == 0 || i < g.config.Iterations); i++ {
 		// If there are already MaxConcurrent running, wait for one

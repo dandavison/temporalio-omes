@@ -110,6 +110,7 @@ func TestRunHappyPathDuration(t *testing.T) {
 		DefaultConfiguration: RunConfiguration{Duration: 100 * time.Millisecond},
 	})
 	require.NoError(t, err)
+	// Assert that we saw iteration 20.
 	tracker.assertSeen(t, DefaultMaxConcurrent*2)
 }
 
