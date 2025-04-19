@@ -141,10 +141,9 @@ func (b *workerBuilder) buildPython(ctx context.Context, baseDir string) (sdkbui
 
 	// Build
 	prog, err := sdkbuild.BuildPythonProgram(ctx, sdkbuild.BuildPythonProgramOptions{
-		BaseDir:        baseDir,
-		DirName:        b.dirName,
-		Version:        version,
-		DependencyName: "omes",
+		BaseDir: baseDir,
+		DirName: b.dirName,
+		Version: version,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed preparing: %w", err)
