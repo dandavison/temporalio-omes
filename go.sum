@@ -179,6 +179,8 @@ github.com/temporalio/features v0.0.0-20250118005608-efab77dea8fd h1:2GDKeHBcsWZ
 github.com/temporalio/features v0.0.0-20250118005608-efab77dea8fd/go.mod h1:/JwJa/kAPJsJpoMn8FjBQ+Ds2t08fYO/cg0NP1N5+PU=
 github.com/temporalio/features v0.0.0-20250319190748-8e3cf67a27be h1:araSA1qeDaGRIDAv1RvyOg7nDbMCxs/ywfSedLclwh0=
 github.com/temporalio/features v0.0.0-20250319190748-8e3cf67a27be/go.mod h1:v7BOpSsCdw3MKibeC5iyFaQfL8U9gLx9cF7yQwRQkv4=
+github.com/temporalio/features v0.0.0-20250421184328-0b88b22fa903 h1:Gp5Ajf+LDtAMqln7NZb4l1STqZ+25N3/RY2Gh/5mkqc=
+github.com/temporalio/features v0.0.0-20250421184328-0b88b22fa903/go.mod h1:v7BOpSsCdw3MKibeC5iyFaQfL8U9gLx9cF7yQwRQkv4=
 github.com/temporalio/features/features v0.0.0-20250118005052-7111e232d0b9 h1:qejy8taiepbnfQKKnTrgdAyFexdkiYwjwt2XwjfH+fo=
 github.com/temporalio/features/features v0.0.0-20250118005052-7111e232d0b9/go.mod h1:EIfDUUG3Mqv5zWR3IGF+SnAmJOXudNftijyCcFKeJcc=
 github.com/temporalio/features/harness/go v0.0.0-20250118005608-efab77dea8fd h1:2h6oisUbXajYCSXrOkfSoXC/s986ZtCjwTS9tIbQA9A=
