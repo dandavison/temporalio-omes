@@ -45,6 +45,7 @@ RUN CGO_ENABLED=0 ./temporal-omes prepare-worker --language python --dir-name pr
 # Copy the CLI and built worker to a distroless "run" container
 FROM python:3.11-slim-bullseye
 
+COPY --from=build /bin/uv /bin/uv
 COPY --from=build /app/temporal-omes /app/temporal-omes
 COPY --from=build /app/workers/python /app/workers/python
 
