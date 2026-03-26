@@ -1,9 +1,9 @@
 # Configuration for OMES worker and executor scripts
 # Edit the values below for your environment
 
-set -x cell "s-saa-cogs"
-set -x ns "saa-cogs-4"
-set -x runid "run-cell-1"
+set -x cell "s-saa-cogs-classic"
+set -x ns "s-saa-cogs-classic"
+set -x runid "run-1"
 set -x scenario "standalone_activity"
 set -x omes_image_tag "838ef3b-go-1.41.1"
 
@@ -24,4 +24,4 @@ set -x max_concurrent_activities 500
 set -x duration "1h"
 set -x max_concurrent 500
 set -x max_iterations_per_second 500
-set -x scenario_options "--option payload-size=102400"
+set -x scenario_options "--option payload-size=10240"
