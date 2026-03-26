@@ -23,5 +23,5 @@ set -x max_concurrent_activities 500
 # Executor load parameters
 set -x duration "1h"
 set -x max_concurrent 500
-set -x max_iterations_per_second 500
-set -x scenario_options "--option payload-size=10240"
+set -x max_iterations_per_second 1000
+set -x payload_size 10240

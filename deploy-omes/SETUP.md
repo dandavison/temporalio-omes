@@ -124,10 +124,10 @@ curl -s "https://hub.docker.com/v2/repositories/temporaliotest/omes/tags/?page_s
 
 ```bash
 ecr=450777629615.dkr.ecr.us-west-2.amazonaws.com
-tag=27bd42d-go-1.41.1  # your tag from step 3
+tag=838ef3b-go-1.41.1  # your tag from step 3
 
 # Authenticate to ECR (requires infra-01 access)
-ct access --account infra-01 -d 8h
+ct access --account infra-01 -d 8h --no-cache --read-write
 
 aws ecr get-login-password --region us-west-2 --profile infra-01/AWSAdministratorAccess \
   | skopeo login $ecr --username AWS --password-stdin
@@ -149,7 +149,7 @@ Edit `deploy-omes/config.fish`:
 # Configuration for OMES worker and executor scripts
 # Edit the values below for your environment
 
-set -x cell "s-saa-cogs"
+set -x cell "s-saa-cogs-classic"
 set -x ns "saa-cogs-4"
 set -x runid "run-cell-1"
 set -x scenario "workflow_with_single_activity"

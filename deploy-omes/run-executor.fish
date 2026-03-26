@@ -40,7 +40,7 @@ if test "$auth_method" = "api_key"
         \"--duration=$duration\",
         \"--max-concurrent=$max_concurrent\",
         \"--max-iterations-per-second=$max_iterations_per_second\",
-        \"--option\", \"payload-size=102400\",
+        \"--option\", \"payload-size=$payload_size\",
         \"--do-not-register-search-attributes\"
       ] |
       .spec.template.spec.containers[0].env = [
@@ -68,7 +68,7 @@ else
         \"--duration=$duration\",
         \"--max-concurrent=$max_concurrent\",
         \"--max-iterations-per-second=$max_iterations_per_second\",
-        \"--option\", \"payload-size=102400\",
+        \"--option\", \"payload-size=$payload_size\",
         \"--do-not-register-search-attributes\"
       ] |
       .spec.template.spec.volumes[0].secret.secretName = \"$secret_name\"
