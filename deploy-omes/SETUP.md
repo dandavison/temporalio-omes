@@ -467,3 +467,90 @@ spec:
 - **Scaffold workflow tracking**: Scaffold workflows run in the `scaffold.infra`
   namespace, visible at
   `https://cloud.temporal.io/namespaces/scaffold.infra/workflows`.
+
+## Quick-deploy recipe
+
+Once the image is in ECR and you know the procedure, deploying to a new cell is
+five commands. This was used to deploy to `s-saa-cogs-classic`.
+
+```bash
+CELL=s-saa-cogs-classic
+NS=s-saa-cogs-classic          # namespace prefix (FQDN will be $NS.temporal-dev)
+IMAGE=450777629615.dkr.ecr.us-west-2.amazonaws.com/omes:27bd42d-go-1.41.1
+SCENARIO=workflow_with_single_activity
+RUNID=run-1
+API_KEY='eyJhbGci...'          # your Temporal API key
+API_GATEWAY=us-west-2.aws.api.tmprl-test.cloud:7233
+
+# 1. Add search attributes required by scaffold (via cloud control plane API)
+ct ocld test cloud-apis namespaces update \
+  -n $NS.temporal-dev \
+  --sa "CustomKeywordField=Keyword" \
+  --sa "CustomStringField=Text" \
+  --sa "KS_Int=Int" \
+  --sa "KS_Keyword=Keyword"
+
+# 2. Scaffold the omes deployment (creates k8s deployment + TLS secrets)
+#    This will fail because the namespace uses API key auth, not mTLS.
+#    That's expected — we just need the deployment to exist.
+ct scaffold environment omes setup \
+  --cell-id $CELL \
+  --namespace $NS.temporal-dev \
+  --run-id $RUNID
+
+# 3. Create the API key secret
+ct kubectl --context $CELL create secret generic omes-api-key \
+  -n omes --from-literal=api-key="$API_KEY"
+
+# 4. Patch the deployment: custom image, API key auth, correct scenario
+tmpfile=$(mktemp /tmp/omes-worker-patch.XXXXXX.json)
+yq -o=json -n "
+  .spec.replicas = 2 |
+  .spec.template.spec.containers[0].name = \"omes\" |
+  .spec.template.spec.containers[0].image = \"$IMAGE\" |
+  .spec.template.spec.containers[0].command = [\"/app/temporal-omes\"] |
+  .spec.template.spec.containers[0].args = [
+    \"run-worker\",
+    \"--language=go\",
+    \"--dir-name=prepared\",
+    \"--scenario=$SCENARIO\",
+    \"--run-id=cicd-go-$RUNID\",
+    \"--namespace=$NS.temporal-dev\",
+    \"--server-address=$API_GATEWAY\",
+    \"--tls\",
+    \"--disable-tls-host-verification\",
+    \"--auth-header=Bearer \$(TEMPORAL_API_KEY)\"
+  ] |
+  .spec.template.spec.containers[0].env = [
+    {\"name\": \"TEMPORAL_API_KEY\", \"valueFrom\": {\"secretKeyRef\": {\"name\": \"omes-api-key\", \"key\": \"api-key\"}}}
+  ]" > $tmpfile
+
+ct kubectl --context $CELL patch deployment omes-$NS-temporal-dev-omes-worker \
+  -n omes --type=strategic --patch-file=$tmpfile
+rm -f $tmpfile
+
+# 5. Verify
+ct kubectl --context $CELL get pods -n omes
+ct kubectl --context $CELL logs -n omes -l app.kubernetes.io/instance=omes --tail=3
+```
+
+### One-time image setup (only needed when building a new omes image)
+
+```bash
+# Build and push to Docker Hub (from the omes repo, on your branch)
+gh workflow run all-docker-images.yml \
+  --ref saa-cogs \
+  -f go-version=v1.41.1 \
+  -f do-push=true
+
+# Mirror from Docker Hub to ECR
+ecr=450777629615.dkr.ecr.us-west-2.amazonaws.com
+tag=27bd42d-go-1.41.1   # check Docker Hub for the actual tag
+
+ct access --account infra-01 -d 8h
+aws ecr get-login-password --region us-west-2 --profile infra-01/AWSAdministratorAccess \
+  | skopeo login $ecr --username AWS --password-stdin
+skopeo copy --all --insecure-policy \
+  docker://docker.io/temporaliotest/omes:$tag \
+  docker://$ecr/omes:$tag
+```
