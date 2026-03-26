@@ -51,7 +51,9 @@ if test "$auth_method" = "api_key"
         \"--disable-tls-host-verification\",
         \"--auth-header=Bearer \$(TEMPORAL_API_KEY)\",
         \"--worker-max-concurrent-activity-pollers=$max_concurrent_activity_pollers\",
-        \"--worker-max-concurrent-activities=$max_concurrent_activities\"
+        \"--worker-max-concurrent-activities=$max_concurrent_activities\",
+        \"--worker-max-concurrent-workflow-pollers=$max_concurrent_workflow_pollers\",
+        \"--worker-max-concurrent-workflow-tasks=$max_concurrent_workflow_tasks\"
       ] |
       .spec.template.spec.containers[0].env = [
         {\"name\": \"TEMPORAL_API_KEY\", \"valueFrom\": {\"secretKeyRef\": {\"name\": \"omes-api-key\", \"key\": \"api-key\"}}}
