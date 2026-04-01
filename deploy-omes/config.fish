@@ -19,9 +19,11 @@ set -x api_gateway "us-west-2.aws.api.tmprl-test.cloud:7233"
 # Worker tuning (passed to run-worker with worker- prefix)
 set -x max_concurrent_activity_pollers 1000
 set -x max_concurrent_activities 1000
+set -x max_concurrent_workflow_pollers 0
+set -x max_concurrent_workflow_tasks 0
 
 # Executor load parameters
 set -x duration "1h"
 set -x max_concurrent 1000
-set -x max_iterations_per_second 1000
+set -x max_iterations_per_second 1050
 set -x payload_size 10240
