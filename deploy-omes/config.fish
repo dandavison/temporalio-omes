@@ -23,7 +23,7 @@ set -x max_concurrent_workflow_pollers 1000
 set -x max_concurrent_workflow_tasks 1000
 
 # Executor load parameters
-set -x duration "1h"
+set -x duration "6h"
 set -x max_concurrent 1000
-set -x max_iterations_per_second 1100
+set -x max_iterations_per_second 1330
 set -x payload_size 10240
